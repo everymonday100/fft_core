@@ -1,0 +1,5 @@
+# Byte-preserving distribution metadata (NOT a manifest-listed package file).
+# Manifest hashes are over LF/CRLF-exact original bytes. Disable Git EOL
+# conversion so a standard clone on Windows with system core.autocrlf=true
+# checks out the same bytes as the frozen public manifest.
+* -text
