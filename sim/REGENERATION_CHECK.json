@@ -1,0 +1,14 @@
+{
+  "schema": "R3_REGENERATION_CHECK_V1",
+  "status": "PASS",
+  "hex_expected": 34,
+  "hex_identical": 34,
+  "hex_mismatch": [],
+  "fft_twiddle_pre_v_identical": true,
+  "generator_scripts_unchanged": true,
+  "generators": {
+    "r6/p4/gen_rom18.py": "9B0E62A19095172F136895BD75449501DF9B731D67A61E6EA759D58DBC7274FE",
+    "r6/p4/gen_twiddle_pre.py": "DCC1CFA0F904ECA25125D727D33655AB5B850419C95037F91F18DDB5285BA074",
+    "src/sim/gen_sched_roms.py": "97F68745AFA51A350C87206832D09AF47112F4BF9FFD0883F9527645C4AAF1E3"
+  }
+}

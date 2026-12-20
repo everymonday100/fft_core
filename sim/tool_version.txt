@@ -1,0 +1,10 @@
+R3 simulation tool record
+iverilog_version: Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)
+vvp_version: Icarus Verilog runtime version 12.0 (devel) (s20150603-1539-g2693dd32b)
+python: 3.12.10
+os: Windows-10-10.0.19045-SP0
+host_arch: AMD64
+flags: -g2012 -s <top> -o build/<target>.vvp <sim/targets target filelist>
+vvp_args: [] or +ifft/+stall per gate
+working_directory: each fresh job dir with 34 runtime hex + bare vec_in.hex/gold.hex
+note: iverilog/vvp selected through IVERILOG/VVP environment variables during R3; no vendor model loaded
