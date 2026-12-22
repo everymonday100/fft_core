@@ -1,0 +1,46 @@
+name: Distribution — clone, hashes, line endings
+description: Report a published-tag checkout that fails manifest or distribution verification
+title: "[distribution] "
+labels: ["distribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Verify bytes at the point of consumption: use a fresh clone from the
+        published tag, not a copied staging directory. Do not "fix" CRLF or
+        hashes in place; report the frozen artifact and environment.
+  - type: input
+    id: origin
+    attributes:
+      label: Repository URL and published tag/commit
+      placeholder: "https://github.com/everymonday100/fft_core @ v1.0.2-c_io2-shell / <full commit>"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Tool versions and OS
+      description: OS/version, `git --version`, and relevant `git config --show-origin --get core.autocrlf` / core.eol
+      placeholder: |
+        OS:
+        git --version:
+        core.autocrlf:
+        core.eol:
+    validations:
+      required: true
+  - type: textarea
+    id: manifest_verify
+    attributes:
+      label: Manifest verification output
+      description: Full stdout/stderr of `python sim/verify_manifest.py`, including DISTRIBUTION_METADATA and any changed/extra list
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: clone_details
+    attributes:
+      label: Fresh-clone details and diagnosis
+      description: Clone command, tag/commit, first lines of changed files, and whether a disposable clone with `-c core.autocrlf=false` differs
+      render: text
+    validations:
+      required: true

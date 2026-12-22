@@ -1,0 +1,89 @@
+{
+  "schema": "seedos.ipcore.metadata.v1",
+  "name": "oac-m2-fft-c_io2",
+  "ip_version": "1.0.0",
+  "package_version": "1.0.2",
+  "release_tag": "v1.0.2-c_io2-shell",
+  "status": "published",
+  "description": "C_IO2 fft_shell RTL IP: 4096-point FFT/IFFT, Q1.15, 128-bit on-chip stream, AHB-Lite control",
+  "version_semantics": "ip_version is RTL payload content and stays 1.0.0 across package/transport/doc revisions; package_version covers docs and Git transport only",
+  "top_module": "fft_shell",
+  "top_file": "rtl/fft_shell.v",
+  "integration_example_top": "fft_shell_minimal_top",
+  "integration_example_class": "port-connection template, NOT a placeable P&R top for GW5AST-138B",
+  "minimal_top_port_bits": 445,
+  "minimal_top_placeable_io_approx": 390,
+  "device_io_budget": 292,
+  "minimal_top_note": "128-bit load/unload (256 bits) must remain on-chip in real use; run syn succeeds because it does not place; P&R as top will not fit",
+  "reference_demo_top": {
+    "name": "fft_top_shell",
+    "included_in_package": false,
+    "placeable_and_routed_on_gw5ast138b": true,
+    "port_bits": 140,
+    "placed_io_bits": 85,
+    "accepted_pnr": "pnr4: 0 unrouted, .fs generated; STA 45.69 MSPS @36.726 MHz only with accepted demo configuration",
+    "class": "reference demo/build carrier with internal agents, not the public fft_shell RTL IP top"
+  },
+  "register_map": "0x00..0x24 only",
+  "run_frames_0x28_present": false,
+  "cio3_overlap_included": false,
+  "synthesis_filelist": "rtl/filelist.f",
+  "rtl_file_count": 14,
+  "runtime_hex_dir": "rtl/hex",
+  "runtime_hex_count": 34,
+  "simulation": {
+    "runner": "sim/run.py",
+    "model_filelist_dir": "sim/targets",
+    "sim_only_model": "sim/models/pROMX9.v",
+    "sim_only_model_must_not_be_synthesized": true,
+    "validated_tool": "Icarus Verilog/vvp 12.0 (devel) s20150603 on Windows 10 x64"
+  },
+  "examples": {
+    "minimal_top": "examples/fft_shell_minimal_top.v",
+    "example_sdc": "examples/example.sdc",
+    "example_sdc_period_ns": 40,
+    "example_default_clock_mhz": 25
+  },
+  "constraints": {
+    "custom_start": "examples/example.sdc",
+    "reference_demo_only": "constraints/reference/fft_top_shell_demo/README.md"
+  },
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Yakov Kuzmin",
+  "synthesis_target": "Gowin GW5A as-is due explicit pROMX9; other families need a separate ROM-wrapper/portability path",
+  "device_lock": "as-is synthesis only Gowin GW5A (GW5AST-LV138FPG676AC1/I0 reference); explicit pROMX9 cannot genericize byte-identically",
+  "portability": {
+    "document": "docs/PORTABILITY.md",
+    "as_is_lock": "Gowin GW5A explicit pROMX9; no generic FPGA portability claim",
+    "measured_probe": "15 standalone synthesis projects; syn_romstyle=\"logic\" honored on 2048x9, 512x36, 1232x16, 1232x36 (synthetic data)",
+    "status": "validated reserve lever only; no carrier RTL changed, no carrier ROM-logic P&R, not applied in this release",
+    "loc_caveat": "reference 351 INS_LOC coordinates are tied to device/package; silicon revision B != C requires re-verification"
+  },
+  "synthesis_smoke": {
+    "class": "synthesis-only smoke, not P&R/timing/bitstream/silicon",
+    "top": "fft_shell_minimal_top",
+    "errors": 0,
+    "warnings": 797,
+    "warning_free": false,
+    "LUT_preconversion_logical": 62403,
+    "BSRAM_preconversion_logical": 178,
+    "BSRAM_postconversion_physical_from_accepted_flow": 290,
+    "BSRAM_device_blocks": 340,
+    "physical_utilization_percent": 85.3,
+    "publish_178_as_utilization": false
+  },
+  "simulation_model_scope": "RTL simulation only; not synthesis, not post-conversion GL/netlist simulation; no .vo shipped and GL not claimed",
+  "performance_reference": "45.69 MSPS @36.726 MHz is pnr4 STA for reference fft_top_shell demo +351 INS_LOC only; not custom-top promise, not silicon, not carrier",
+  "silicon_numbers_scope": "A2a31.1/A2b41.47 measured on same Sipeed Tang Mega 138K Pro Dock using a different AE350 carrier top that is not shipped; context only, not silicon proof of this RTL IP or minimal/custom top",
+  "example_sdc_scope": "40 ns/25 MHz safe-start hint from non-shipped A2a AE350 carrier at321 BSRAM; minimal/custom top differs and is not silicon-validated or guaranteed",
+  "distribution": {
+    "repository": "https://github.com/everymonday100/fft_core",
+    "git_transport_rule": "* -text",
+    "gitattributes_sha256": "346C0F70E0053053980ED52FC9E7C7E2E8B1795A366F78EA7FBC05D4929C8DA4",
+    "metadata_file": "DISTRIBUTION_METADATA.sha256",
+    "separate_from_payload_manifest": true
+  },
+  "official_gowin_ip_claim": false,
+  "vendor_model_included": false,
+  "prebuilt_bitstream_included": false
+}

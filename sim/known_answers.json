@@ -1,0 +1,42 @@
+{
+  "fft_order": ["dc", "nyquist", "impulse", "random_full", "chirp", "twiddle_neg", "zero", "twiddle_pos", "min_negative", "mixed_extreme"],
+  "fft_chk": {
+    "dc": "00007ff9", "nyquist": "00007ffa", "impulse": "00000080",
+    "random_full": "fde2fdad", "chirp": "00c1ffce", "twiddle_neg": "00000000",
+    "zero": "00000000", "twiddle_pos": "00000075", "min_negative": "00008006",
+    "mixed_extreme": "ff4aff7e"
+  },
+  "ifft_order": ["ifft_zero", "ifft_nyquist", "ifft_dc", "ifft_impulse_freq", "ifft_chirp", "ifft_min_negative_real", "ifft_both_min_negative", "ifft_min_negative_imag", "ifft_random_full", "ifft_mixed_extreme"],
+  "ifft_chk": {
+    "ifft_zero": "00000000", "ifft_nyquist": "00007ffa", "ifft_dc": "00007ff9",
+    "ifft_impulse_freq": "00000080", "ifft_chirp": "00c1ffce",
+    "ifft_min_negative_real": "00008006", "ifft_both_min_negative": "7ff98006",
+    "ifft_min_negative_imag": "7ff90000", "ifft_random_full": "fcbb0443",
+    "ifft_mixed_extreme": "4719fe44"
+  },
+  "roundtrip_order": ["impulse", "chirp", "random_full", "min_negative", "mixed_extreme", "ifft_min_negative_imag"],
+  "roundtrip_chk1": {
+    "impulse": "00000080", "chirp": "00c1ffce", "random_full": "fde2fdad",
+    "min_negative": "00008006", "mixed_extreme": "ff4aff7e",
+    "ifft_min_negative_imag": "80060000"
+  },
+  "roundtrip_chk2": {
+    "impulse": "00000008", "chirp": "0001fffe", "random_full": "fffb001f",
+    "min_negative": "0000ff80", "mixed_extreme": "ffe9ffeb",
+    "ifft_min_negative_imag": "00800000"
+  },
+  "six_gate": {"cycles": 1239, "frame_cycles": 2052, "writes": 24576, "unloaded": 1024},
+  "stall": {"cycles": 1239, "frame_cycles": 2364, "writes": 24576, "unloaded": 1024},
+  "stress": {"flags": "underflow=1 overflow=1 frame_error=1", "unloaded": 1024, "mismatches": 0},
+  "marker_edges": [512, 513, 514, 515, 1536, 1537, 1538, 1539, 2560, 2561, 2562, 2563, 3584, 3585, 3586, 3587],
+  "loadkat": {"writes": 4096, "groups": 1024, "cycles": 1239, "unique_cells": 4096, "duplicates": 0},
+  "g7": {"checks": 33, "errors": 0},
+  "g10": {
+    "busy_cycles": 3292, "lg": 1024, "unloaded": 1024, "mismatches": 0,
+    "frame_end": 1, "ahb_start_to_done_cycles": 3296,
+    "width_mismatches": 0, "checks": 12, "errors": 0,
+    "out_bytes": 42730,
+    "out_sha256": "27578BC021C4D126BE312C158DF4A6F5D0642E9885331B064C7CD5A5AD9BBD1C"
+  },
+  "g11": {"checks": 16, "errors": 0, "mismatches": 0, "total_un": 2048, "flags": 7, "flags_cleared": 0, "new_underflow": 1}
+}

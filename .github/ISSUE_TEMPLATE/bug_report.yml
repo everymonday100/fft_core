@@ -1,0 +1,58 @@
+name: Bug report — RTL / simulation / tools
+description: Reproducible functional or toolchain problem with package v1.0.2-c_io2-shell
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First run `python sim/verify_manifest.py` from the package root.
+        This is an RTL IP, not a board bitstream. Do not attach vendor blobs,
+        private logs or generated netlists.
+  - type: dropdown
+    id: flow
+    attributes:
+      label: Flow
+      options:
+        - RTL simulation (Icarus)
+        - Static manifest / integration check
+        - Regeneration helper
+        - Gowin synthesis
+        - Documentation / metadata
+    validations:
+      required: true
+  - type: input
+    id: package_identity
+    attributes:
+      label: Package tag/commit or file version
+      description: Tag or Git commit (commit hash is authoritative), ip_version and package_version from ipcore.json
+      placeholder: "v1.0.2-c_io2-shell / commit <sha> / ip 1.0.0 / package 1.0.2"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Tool versions and OS
+      description: OS/version/architecture, Python, Icarus/vvp, Gowin EDA if involved, and relevant environment overrides
+      placeholder: |
+        OS:
+        Python:
+        Icarus/vvp (iverilog -V first line):
+        Gowin EDA (if any):
+    validations:
+      required: true
+  - type: textarea
+    id: manifest_verify
+    attributes:
+      label: Manifest verification output
+      description: Full stdout of `python sim/verify_manifest.py`, including DISTRIBUTION_METADATA status
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Exact command and expected/actual result
+      description: Use only synthetic/public test inputs; include the failing check or scalar
+    validations:
+      required: true

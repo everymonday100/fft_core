@@ -1,0 +1,3 @@
+# Byte-preserving Git transport metadata (not RTL payload).
+# Verified separately by sim/verify_manifest.py: existence, SHA-256, rule "* -text".
+346C0F70E0053053980ED52FC9E7C7E2E8B1795A366F78EA7FBC05D4929C8DA4  .gitattributes

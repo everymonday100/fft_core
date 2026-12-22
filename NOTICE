@@ -1,0 +1,32 @@
+C_IO2 fft_shell RTL IP
+Copyright 2026 Yakov Kuzmin
+
+The project-authored RTL, testbenches, scripts, generated initialization
+data, and documentation in this release are licensed under the Apache
+License, Version 2.0. See the LICENSE file for the complete terms.
+
+Third-party boundary
+--------------------
+
+No Gowin Semiconductor simulation library is redistributed in this release.
+In particular, the vendor file prim_sim_gw5a_sim.v (Copyright (C) 2014-2026
+Gowin Semiconductor Technology Co., Ltd.; proprietary vendor terms) is excluded.
+Project-authored behavioral models, where supplied, are independent
+functional models and are not copies of vendor source.
+In particular, sim/models/pROMX9.v is a project-authored, simulation-only
+behavioral model; pROMX9 is the name of the vendor primitive it models.
+It is not part of the synthesis RTL filelist and is not a Gowin library.
+
+Some project-authored ROM wrapper sources instantiate or target Gowin
+primitive names such as pROMX9. Those names are used only to describe
+interoperability with Gowin devices and tools. No Gowin trademark rights,
+vendor RTL, encrypted vendor blocks, or simulation models are granted by
+this notice.
+
+Gowin and other third-party product names are trademarks or registered
+trademarks of their respective owners. No affiliation or endorsement is
+implied.
+
+Board carrier artifacts (including AE350, triple-speed Ethernet MAC,
+PLL/DDR and other vendor components), prebuilt .fs bitstreams, and the
+stopped C_IO3 branch are not part of this release.
